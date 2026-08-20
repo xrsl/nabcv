@@ -28,6 +28,7 @@
 /// - font-weight (dictionary): Override any font weight.
 /// - show-timeline (bool): Toggle timeline on/off for experience/education.
 /// - justify-sidebar (bool): Toggle sidebar text justification.
+/// - sidebar-position (str): Position of the sidebar. "left" (default) or "right".
 /// - skill-icons (dictionary): Map skill group names to FontAwesome icon names.
 /// - section-icons (dictionary): Override any section FontAwesome icon name.
 ///   Keys match section keys. Defaults e.g. experience: "suitcase".
@@ -74,6 +75,7 @@
   font-weight: (:),
   show-timeline: true,
   justify-sidebar: false,
+  sidebar-position: "left",
   photo: none,
   photo-size: 70%,
   skill-icons: (:),
@@ -253,8 +255,13 @@
   let page-width = 8.5in
   let content-width = page-width - layout.margin-left - layout.margin-right
   let sidebar-absolute = content-width * layout.sidebar-width
+  let sidebar-margin = if sidebar-position == "right" {
+    layout.margin-right
+  } else {
+    layout.margin-left
+  }
   let sidebar-bg-width = (
-    layout.margin-left + sidebar-absolute + gap.column-gutter / 2
+    sidebar-margin + sidebar-absolute + gap.column-gutter / 2
   )
 
   // --- Per-section style overrides ---
@@ -871,7 +878,14 @@
   let build-sidebar() = [
     #set text(size: ts.sidebar)
     #set par(justify: justify-sidebar)
-    #pad(left: layout.sidebar-left-pad, right: layout.sidebar-right-pad)[
+    #pad(
+      left: if sidebar-position == "right" { layout.sidebar-right-pad } else {
+        layout.sidebar-left-pad
+      },
+      right: if sidebar-position == "right" { layout.sidebar-left-pad } else {
+        layout.sidebar-right-pad
+      },
+    )[
       #for section-name in sidebar-sections {
         let render = sidebar-renderers.at(section-name, default: none)
         if render != none { render() }
@@ -943,21 +957,32 @@
       top: layout.margin-top,
       bottom: layout.margin-bottom,
     ),
-    background: place(top + left, rect(
-      width: sidebar-bg-width,
-      height: 100% + layout.margin-top + layout.margin-bottom,
-      fill: t.sidebar-bg,
-    )),
+    background: place(
+      if sidebar-position == "right" { top + right } else { top + left },
+      rect(
+        width: sidebar-bg-width,
+        height: 100% + layout.margin-top + layout.margin-bottom,
+        fill: t.sidebar-bg,
+      ),
+    ),
   )
   set text(font: ff.body, size: ts.body, weight: fw.body)
   set par(justify: false, leading: 0.65em)
   show link: set text(fill: t.links)
 
   // --- Assembly ---
-  grid(
-    columns: (layout.sidebar-width, 1fr),
-    column-gutter: gap.column-gutter,
-    build-sidebar(), build-main(),
-  )
+  if sidebar-position == "right" {
+    grid(
+      columns: (1fr, layout.sidebar-width),
+      column-gutter: gap.column-gutter,
+      build-main(), build-sidebar(),
+    )
+  } else {
+    grid(
+      columns: (layout.sidebar-width, 1fr),
+      column-gutter: gap.column-gutter,
+      build-sidebar(), build-main(),
+    )
+  }
   body
 }

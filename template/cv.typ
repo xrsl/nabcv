@@ -28,4 +28,5 @@
   // main-sections: ("summary", "motivation", "experience", "education", "awards", "courses"),
   // section-icons: (experience: "briefcase", awards: "medal"),
   // section-titles: (awards: "PRIZES & RECOGNITION"),
+  // sidebar-position: "right",
 )
