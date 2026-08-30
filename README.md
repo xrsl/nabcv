@@ -1,3 +1,5 @@
+
+
 # nabcv
 
 <div align="center">
@@ -42,7 +44,7 @@ This creates a `nabcv/` folder with `cv.typ`, `letter.typ`, `application.typ` an
 
 ### 2. Install the Tombi VS Code extension (optional)
 
-[Tombi](https://marketplace.visualstudio.com/items?itemName=tombi-toml.tombi) provides schema-aware autocompletion and validation for `cv.toml` and `letter.toml`. Both files are validated by `schema/schema.json`.
+[Tombi](https://marketplace.visualstudio.com/items?itemName=tombi-toml.tombi) provides schema-aware autocompletion and validation for `cv.toml` and `letter.toml`. Both files are validated by `schema/schema.json` via a `#:schema` comment.
 
 ### 3. Fill in your data
 
